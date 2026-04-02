@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Create Account</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+
+<h1>Smart Leave & Attendance System</h1>
+
+<div class="login-card">
+
+<h2>Create Account</h2>
+
+<form action="php/register.php" method="POST">
+
+<div class="register-layout">
+
+    <!-- LEFT SIDE -->
+    <div class="student-section">
+        <h3>Student Details</h3>
+
+        <input type="number" name="student_id" placeholder="Student ID" required>
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="department" placeholder="Department" required>
+        <input type="number" name="semester" placeholder="Semester" required>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="attendance-section">
+        <h3>Attendance</h3>
+
+        <div class="attendance-grid">
+            <div></div>
+            <div>Total</div>
+            <div>Attended</div>
+
+            <div>Physics</div>
+            <input type="number" name="phy_total" required>
+            <input type="number" name="phy_attended" required>
+
+            <div>Chemistry</div>
+            <input type="number" name="chem_total" required>
+            <input type="number" name="chem_attended" required>
+
+            <div>Mathematics</div>
+            <input type="number" name="math_total" required>
+            <input type="number" name="math_attended" required>
+
+            <div>English</div>
+            <input type="number" name="eng_total" required>
+            <input type="number" name="eng_attended" required>
+
+            <div>Computer Science</div>
+            <input type="number" name="cs_total" required>
+            <input type="number" name="cs_attended" required>
+        </div>
+    </div>
+
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+<br>
+<a href="index.html">Back to Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

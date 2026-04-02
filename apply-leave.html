@@ -1,0 +1,87 @@
+<head> 
+<link rel="stylesheet" href="css/style.css">
+<script src="js/leaveLogic.js"></script>    
+</head>
+
+<body>
+<div class="layout">
+
+<div class="sidebar">
+    <h2>Attendance</h2>
+    <a href="dashboard.php">Dashboard</a>
+    <a href="attendance-record.php">Attendance Record</a>
+    <a href="apply-leave.html" class="active">Apply Leave</a>
+    <a href="leave-history.php">Leave History</a>
+    <a href="php/logout.php">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h2 class="page-title">Apply Leave</h2>
+        <p><?php echo date("d M Y"); ?></p>
+    </div>
+
+    <div class="container">
+        <div class="welcome-card">
+        <h3>Leave Application</h3>
+        <p>Please fill the form below to apply for leave.</p>
+        </div>
+        <div class="form-card">
+
+            <h3>Leave Application Form</h3>
+
+            <form action="php/submitLeave.php" method="POST" enctype="multipart/form-data" onsubmit="return calculateScore()">
+
+                <label>Subject</label>
+                <select name="subject">
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Mathematics</option>
+                    <option>English</option>
+                    <option>Computer Science</option>
+                </select>
+
+                <label>Leave Days</label>
+                <input type="number" name="days" required oninput="predictAttendance()">
+
+                <label>Reason</label>
+                <select name="reason" id="reason">
+                    <option>Medical</option>
+                    <option>Family</option>
+                    <option>Personal</option>
+                </select>
+
+                <label>Urgency</label>
+                <select name="urgency" id="urgency">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <label>Proof Available</label>
+                <select name="proof" id="proof">
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+
+                <label>Upload Proof File</label>
+                <input type="file" name="proof_file">
+
+                <input type="hidden" name="score" id="score">
+                <input type="hidden" name="status" id="status">
+                
+                <p id="preview"></p>
+                
+                <button type="submit">Submit Leave Request</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+</body>
